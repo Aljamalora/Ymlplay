@@ -1,0 +1,8 @@
+.auth{ max-width: 420px; margin: 0 auto; padding: 2rem; font-family: 'IBM Plex Mono', monospace; }
+.back{ text-decoration:none; color:inherit; opacity:.8; }
+.tabs{ display:flex; gap:.5rem; margin: 1rem 0; }
+.tabs button{ padding:.5rem .75rem; }
+.tabs .active{ font-weight:700; }
+label{ display:block; margin: .75rem 0; }
+input{ width:100%; padding:.6rem .7rem; }
+.error{ color:#b00020; }

@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+/* =========================
+   V1 (IGUAL que tu original) + RESET de V2
+   Activa cuando NO alt-style
+   ========================= */
+
+:host(:not(.alt-style)) .playlists-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:host(:not(.alt-style)) .playlists-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  justify-items: center;
+}
+
+:host(:not(.alt-style)) .playlist-card {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 220px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'IBM Plex Mono', monospace;
+
+  /* RESET por si algo de V2 “se cuela” */
+  border-radius: 0;
+  overflow: visible;
+  position: static;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+:host(:not(.alt-style)) .playlist-cover {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+
+  /* por si había recorte */
+  border-radius: 0;
+  display: block;
+}
+
+:host(:not(.alt-style)) .playlist-info {
+  padding: 1rem 0.75rem;
+  text-align: center;
+  background: white;
+
+  /* RESET por si en V2 estaba absolute */
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin-top: 0;
+}
+
+:host(:not(.alt-style)) .playlist-info h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+:host(:not(.alt-style)) .playlist-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+}
+
+:host(:not(.alt-style)) .playlist-card:hover {
+  transform: translateY(-4px);
+}
+:host(:not(.alt-style)) .playlist-info,
+:host(:not(.alt-style)) .playlist-info h3,
+:host(:not(.alt-style)) .playlist-info p {
+  text-shadow: none;
+}
+
+
+
+/* =========================
+   V2 solo si alt-style
+   ========================= */
+
+:host(.alt-style) .playlists-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:host(.alt-style) .playlists-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  justify-items: center;
+}
+
+:host(.alt-style) .playlist-card {
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 340px;
+  height: 340px;
+  position: relative;
+  border: 3px solid transparent;
+  display: block;
+}
+
+:host(.alt-style) .playlist-card:hover {
+  transform: scale(1.03);
+  border-color: #000;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+:host(.alt-style) .playlist-card.active {
+  border-color: #000;
+}
+
+:host(.alt-style) .playlist-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:host(.alt-style) .playlist-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 2rem 1.25rem 1.25rem;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+:host(.alt-style) .playlist-info h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  color: inherit;
+}
+
+:host(.alt-style) .playlist-info p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: inherit;
+}

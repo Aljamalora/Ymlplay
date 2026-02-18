@@ -1,0 +1,22 @@
+<div class="playlists-container">
+  <div class="playlists-grid">
+
+    <a
+      *ngFor="let playlist of playlists"
+      class="playlist-card"
+      [routerLink]="['/playlist', playlist.id]"
+    >
+      <img
+        [src]="playlist.coverUrl"
+        [alt]="playlist.title"
+        class="playlist-cover"
+      >
+
+      <div class="playlist-info">
+        <h3>{{ playlist.title }}</h3>
+        <p>{{ playlist.canciones.length }} canciones</p>
+      </div>
+    </a>
+
+  </div>
+</div>

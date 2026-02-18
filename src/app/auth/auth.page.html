@@ -1,0 +1,40 @@
+<div class="auth">
+  <a routerLink="/" class="back">← Volver</a>
+
+  <h2>Cuenta</h2>
+
+  <!-- LOGUEADO -->
+  <div *ngIf="user() as u; else loggedOut" class="logged-in">
+    <p>Sesión iniciada como <strong>{{ u.username }}</strong></p>
+
+    <button type="button" (click)="logout()">
+      Cerrar sesión
+    </button>
+  </div>
+
+  <!-- NO LOGUEADO -->
+  <ng-template #loggedOut>
+    <div class="tabs">
+      <button type="button" (click)="setMode('login')" [class.active]="mode()==='login'">Login</button>
+      <button type="button" (click)="setMode('register')" [class.active]="mode()==='register'">Registro</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Usuario
+        <input formControlName="username" />
+      </label>
+
+      <label>
+        Contraseña
+        <input type="password" formControlName="password" />
+      </label>
+
+      <p class="error" *ngIf="error()">{{ error() }}</p>
+
+      <button type="submit">
+        {{ mode() === 'login' ? 'Entrar' : 'Crear cuenta' }}
+      </button>
+    </form>
+  </ng-template>
+</div>

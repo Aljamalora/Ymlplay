@@ -1,0 +1,129 @@
+<div *ngIf="playlist as p; else notFound" class="detail">
+
+  <!-- IZQUIERDA -->
+  <aside class="left">
+    <a class="back" routerLink="/">← Volver</a>
+
+    <img class="cover" [src]="p.coverUrl" [alt]="p.title">
+
+    <div class="meta">
+      <div class="author">{{ p.autor }}</div>
+      <h1 class="title">{{ p.title }}</h1>
+      <div class="sub">
+        {{ p.canciones.length }} canciones • {{ p.totalTime || '—' }}
+      </div>
+    </div>
+
+    <div class="buttons">
+  <ng-container *ngFor="let l of (p.links || [])">
+    <a
+      *ngIf="l.iconUrl"
+      class="app-btn"
+      [href]="l.url"
+      target="_blank"
+      rel="noopener"
+      [attr.aria-label]="l.name"
+      [title]="l.name"
+    >
+      <img class="app-icon" [src]="l.iconUrl" [alt]="l.name">
+    </a>
+  </ng-container>
+</div>
+
+    <p class="desc">
+      {{ p.descripcion || 'Añade aquí una descripción breve de la playlist.' }}
+    </p>
+  </aside>
+
+  <!-- DERECHA -->
+  <section class="right">
+
+    <!-- Tabs -->
+    <div class="right-tabs">
+      <button type="button" (click)="view.set('songs')" [class.active]="view()==='songs'">
+        Canciones
+      </button>
+      <button type="button" (click)="view.set('comments')" [class.active]="view()==='comments'">
+        Comentarios
+      </button>
+    </div>
+
+    <!-- CANCIONES -->
+    <ng-container *ngIf="view()==='songs'">
+      <div class="tracks-head">
+        <div class="col-idx">#</div>
+        <div class="col-title">Canción</div>
+        <div class="col-len">Long.</div>
+      </div>
+
+      <div class="track" *ngFor="let c of p.canciones; let i = index">
+        <div class="idx">{{ i + 1 }}</div>
+
+        <div class="t">
+          <div class="name">{{ c.title }}</div>
+          <div class="artist">{{ c.artist }}</div>
+        </div>
+
+        <div class="len">{{ c.length || '—' }}</div>
+      </div>
+    </ng-container>
+
+    <!-- COMENTARIOS -->
+    <ng-container *ngIf="view()==='comments'">
+      <div class="comments">
+
+        <div *ngIf="!user()" class="comments-cta">
+          <a routerLink="/auth">Inicia sesión</a>
+          <span> para comentar.</span>
+        </div>
+
+        <div *ngIf="user()">
+          <div *ngIf="mine(); else newComment" class="mine">
+            <div class="mine-head">
+              <div>Tu comentario ({{ user()?.username }})</div>
+              <button type="button" (click)="deleteMyComment()">Eliminar</button>
+            </div>
+            <p class="mine-text">{{ mine()?.text }}</p>
+          </div>
+
+          <ng-template #newComment>
+            <div class="new">
+              <textarea
+                rows="3"
+                [formControl]="commentCtrl"
+                placeholder="Escribe tu comentario…"
+              ></textarea>
+
+              <button
+                type="button"
+                (click)="createComment()"
+                [disabled]="commentCtrl.invalid"
+              >
+                Publicar
+              </button>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="list">
+          <div class="c" *ngFor="let c of list()">
+            <div class="c-head">
+              <span class="c-user">{{ c.username }}</span>
+              <span class="c-date">{{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <div class="c-text">{{ c.text }}</div>
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+
+  </section>
+</div>
+
+<ng-template #notFound>
+  <div class="notfound">
+    <p>No existe esa playlist.</p>
+    <a routerLink="/">Volver al inicio</a>
+  </div>
+</ng-template>
